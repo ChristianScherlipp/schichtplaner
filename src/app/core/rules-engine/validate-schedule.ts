@@ -1,0 +1,1 @@
+// ruft alle Regeln auf

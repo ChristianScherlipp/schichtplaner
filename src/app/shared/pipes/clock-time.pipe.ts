@@ -1,0 +1,1 @@
+// Zeitpunkt zu 06:00
