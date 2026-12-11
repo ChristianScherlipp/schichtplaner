@@ -2,6 +2,6 @@
 export interface Employee {
     id: string;
     name: string;
-    qualificatioIds: string[];
+    qualificationIds: string[];
     targetHours: number;
 }
