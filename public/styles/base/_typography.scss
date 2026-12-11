@@ -1,0 +1,42 @@
+@use '../abstract/variables' as *;
+@use '../abstract/mixins' as *;
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../../assets/fonts/InterVariable.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: $color-text;
+    background-color: $color-basic;
+}
+
+h1 {
+    font-size: fluid(20, 24);
+    font-weight: 700;
+}
+
+h2 {
+    font-size: fluid(18, 20);
+    font-weight: 600;
+}
+
+h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.text-info {
+    font-size: 0.75rem;
+    color: $color-text-damped;
+}
+
+.tabular {
+    font-variant-numeric: tabular-nums;
+}

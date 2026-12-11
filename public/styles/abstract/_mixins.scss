@@ -1,0 +1,17 @@
+@use 'sass:math';
+
+// For fluid sizing—such as for font size or spacing—use syntax like `font-size: fluid(20, 24)` 
+// or `padding: fluid(16, 32)`. The values ​​provided within the parentheses are in pixels.
+@function fluid($min, $max, $min-vw: 320, $max-vw: 1440) {
+    $slope: math.div($max - $min, $max-vw - $min-vw);
+    $intersection: $min - $slope * $min-vw;
+    @return clamp(#{$min}px, #{$intersection}px + #{$slope * 100}vw, #{$max}px);
+}
+
+// For individual breakpoints—such as those for mini PCs, laptops, tablets, 
+// or mobile phones—use, for example: @include respond-below(1100px) { ..... }
+@mixin respond-below($breakpoint) {
+    @media (max-width: $breakpoint) {
+        @content;
+    }
+}
