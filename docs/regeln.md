@@ -28,13 +28,21 @@ Zwei Schichten derselben Person dürfen sich zeitlich nicht überlappen.
 | 06:00 bis 14:00 | 13:00 bis 21:00 | Warnung |
 | 06:00 bis 14:00 | 14:00 bis 22:00 | keine Überschneidung |
 
-Im zweiten Fall greift trotzdem die Ruhezeit-Regel, wenn es zwei getrennte Schichten sind. Offen: Werden direkt anschließende Schichten als eine gewertet?
+Direkt anschließende oder überlappende Schichten derselben Person zählen als eine Schicht, siehe Höchstarbeitszeit.
 
 ## Stundensaldo
-Saldo = geplante Stunden minus Soll-Stunden. Beispiel: 40,0 h geplant, 37,0 h Soll, Saldo +3,0 h. Offen: Zählen Pausen mit?
+Saldo = geplante Arbeitsstunden minus Soll-Stunden. Pausen zählen nicht mit. Beispiel: 40,0 h geplant, 37,0 h Soll, Saldo +3,0 h.
 
 ## Besetzung
 Je Zeitfenster: eingeplante Personen gegen Bedarf. Beispiel: 3 von 4 ist unterbesetzt.
+
+## Höchstarbeitszeit
+Höchstens 10 Stunden Arbeit ohne Pausen. Wird das überschritten, wird die Schicht nicht gespeichert. Das gilt beim Anlegen, Ziehen und Verlängern.
+
+## Schichtzeiten und Pausen
+Früh 05:45 bis 14:15, Spät 13:45 bis 22:15, Nacht 21:45 bis 06:15. Je 8 Stunden Arbeit und 30 Minuten Pause. Die Überschneidung von 30 Minuten dient der Übergabe.
+
+Mehr als 6 bis 9 Stunden Arbeit: mindestens 30 Minuten Pause. Mehr als 9 Stunden: mindestens 45 Minuten.
 
 ## Sonderfälle für die Tests
 - Nachtschicht über Mitternacht: 22:00 bis 06:00 sind 8 Stunden.
