@@ -1,5 +1,5 @@
 import { Shift } from '../models/shift.model';
-import { workingHours } from './duration';
+import { shiftDurationHours, workingHours } from './duration';
 
 function shift(startHour: number, endHour: number): Shift {
     return {
@@ -18,5 +18,16 @@ describe('workingHours', () => {
 
     it('subtracts nothing from a 5 hour shift', () => {
         expect(workingHours(shift(6, 11))).toBe(5);
+    });
+
+    it('counts 7 hours for the night shift at the daylight saving change', () => {
+        const night: Shift = {
+            id: 's',
+            employeeId: 'e',
+            stationId: 'st',
+            start: new Date(2027, 2, 27, 22, 0).getTime(),
+            end: new Date(2027, 2, 28, 6, 0).getTime(),
+        };
+        expect(shiftDurationHours(night)).toBe(7);
     });
 });
