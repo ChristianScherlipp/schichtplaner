@@ -23,4 +23,11 @@ describe('findRestTimeConflicts', () => {
 
         expect(conflicts.length).toBe(0);
     });
+
+    it('finds the conflict when the shifts come in reverse order', () => {
+        const conflicts = findRestTimeConflicts([shift(8, 6, 14, 'b'), shift(7, 14, 22, 'a')]);
+
+        expect(conflicts.length).toBe(1);
+        expect(conflicts[0].shiftIds).toEqual(['a', 'b']);
+    });
 });
