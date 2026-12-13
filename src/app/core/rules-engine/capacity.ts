@@ -5,3 +5,7 @@ export function countPresent(shifts: Shift[], windowStart: number, windowEnd: nu
 
     return shifts.filter((shift) => shift.start <= middle && middle < shift.end).length
 }
+
+export function isUnderstaffed(present: number, demand: number): boolean {
+  return present < demand;
+}

@@ -1,5 +1,5 @@
 import { Shift } from '../models/shift.model';
-import { countPresent } from './capacity';
+import { countPresent, isUnderstaffed } from './capacity';
 
 function at(hour: number, minute = 0): number {
     return new Date(2026, 11, 7, hour, minute).getTime();
@@ -32,5 +32,15 @@ describe('countPresent', () => {
 
     it('counts only the late shift from 14:00 to 16:00', () => {
         expect(countPresent([late, early], at(14), at(16))).toBe(1);
+    });
+});
+
+describe('isUnderstaffed', () => {
+    it('is understaffed with 3 of 4', () => {
+        expect(isUnderstaffed(3, 4)).toBe(true);
+    });
+
+    it('is not understaffed with 4 of 4', () => {
+        expect(isUnderstaffed(4, 4)).toBe(false);
     });
 });
