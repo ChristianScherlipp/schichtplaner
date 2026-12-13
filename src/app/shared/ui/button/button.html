@@ -1,5 +1,8 @@
-<!--  |─ button.ts # Inputs und Outputs
-│ │ │ ├── button.html # Aufbau
-│ │ │ ├── button.scss # Varianten und Zustände
-│ │ │ └── button.spec.ts # Tests  -->
-<p>button works!</p>
+<button 
+    class="button"
+    [class.button--primary]="variant() === 'primary'"
+    [disabled]="disabled()"
+    (click)="clicked.emit()" 
+>
+    {{ label() }}
+</button>
