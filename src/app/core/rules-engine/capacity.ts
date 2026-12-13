@@ -1,2 +1,7 @@
-//  Prüfungen als reine Funktionen
-//  Hier Besetzung gegen Bedarf
+import { Shift } from '../models/shift.model';
+
+export function countPresent(shifts: Shift[], windowStart: number, windowEnd: number): number {
+    const middle = (windowStart + windowEnd) / 2;
+
+    return shifts.filter((shift) => shift.start <= middle && middle < shift.end).length
+}
