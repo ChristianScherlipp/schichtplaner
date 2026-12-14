@@ -1,0 +1,35 @@
+@use 'abstract/variables' as *;
+
+.button-group {
+    display: inline-flex;
+
+    &__item {
+        min-height: 2.75rem;
+        padding: 0 $space-l;
+        border: 1px solid $color-lines;
+        background-color: $color-surface-buttons;
+        color: $color-text;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s;
+
+        &:first-child { border-radius: 6px 0 0 6px; }
+        &:last-child { border-radius: 0 6px 6px 0 ; }
+        &:not(:first-child) { margin-left: -1px; }
+
+        &--active {
+            background-color: $color-Accent-early-shift;
+            color: $color-text-accent;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $color-Accent-early-shift;
+            outline-offset: 2px;
+        }
+
+        &:not(&--active):hover {
+            background-color: $color-lines;
+        }
+    }
+}
