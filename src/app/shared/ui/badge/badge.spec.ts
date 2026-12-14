@@ -6,16 +6,26 @@ describe('Badge', () => {
   let fixture: ComponentFixture<Badge>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [Badge],
-    }).compileComponents();
-
+    await TestBed.configureTestingModule({imports: [Badge],}).compileComponents();
     fixture = TestBed.createComponent(Badge);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.componentRef.setInput('label', 'Entwurf');
+    fixture.detectChanges();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('shows the label', () => {
+    const badge = fixture.nativeElement.querySelector('.badge');
+    expect(badge.textContent).toContain('Entwurf');
+  });
+
+  it('uses the neutral variant by default', () => {
+    const badge = fixture.nativeElement.querySelector('.badge');
+    expect(badge.classList.contains('badge--neutral')).toBe(true);
+  });
+
+  it('applies the variant class', () => {
+    fixture.componentRef.setInput('variant', 'conflict');
+    fixture.detectChanges();
+    const badge = fixture.nativeElement.querySelector('.badge');
+    expect(badge.classList.contains('badge--conflict')).toBe(true);
   });
 });
