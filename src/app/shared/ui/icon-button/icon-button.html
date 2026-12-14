@@ -1,2 +1,9 @@
-<!-- Button nur mit Icon -->
-<p>icon-button works!</p>
+<button
+    class="icon-button"
+    type="button"
+    [attr.aria-label]="ariaLabel()"
+    [disabled]="disabled()"
+    (click)="clicked.emit()"
+>
+    <span class="icon-button__icon" [style.--icon]="mask()" aria-hidden="true"></span>
+</button>
