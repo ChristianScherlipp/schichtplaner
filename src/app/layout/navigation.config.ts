@@ -17,9 +17,9 @@ export const NAVIGATION: NavItem[] = [
             { label: 'Abwesenheiten', icon: '', route: '/schedule/absences' }
         ],
     },
-    { label: 'Mitarbeiter', icon: 'employee', route: '/employees' },
-    { label: 'Stationen', icon: 'station', route: '/stations' },
-    { label: 'Konflikte', icon: 'conflict', route: '/conflicts' },
-    { label: 'Berichte', icon: 'repoprt', route: '/reports' },
-    { label: 'Einstellungen', icon: 'setting', route: '/settings' },
+    { label: 'Mitarbeiter', icon: 'person', route: '/employees' },
+    { label: 'Stationen', icon: 'factory', route: '/stations' },
+    { label: 'Konflikte', icon: 'warning', route: '/conflicts' },
+    { label: 'Berichte', icon: 'report', route: '/reports' },
+    { label: 'Einstellungen', icon: 'settings', route: '/settings' },
 ]
