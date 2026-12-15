@@ -1,0 +1,7 @@
+<div class="tooltip-panel" role="tooltip" [id]="id()">
+    @if (isText()) {
+        {{ content() }}
+    } @else {
+        <ng-container [ngTemplateOutlet]="template()" />
+    }
+</div>
