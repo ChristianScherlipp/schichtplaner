@@ -1,2 +1,12 @@
- <!-- kurze Rückmeldung -->
-<p>toast works!</p>
+<div class="toast-stack" role="region" aria-label="Meldungen">
+    @for (toast of toasts(); track toast.id) {
+        <div 
+            class="toast"
+            [class]="'toast--' + toast.variant"
+            [attr.role]="toast.variant === 'conflict' ? 'alert' : 'status'"
+        >
+            <span class="toast__text">{{ toast.text }}</span>
+            <app-icon-button icon="close" ariaLabel="Meldung schließen" (clicked)="dismiss(toast.id)" />
+        </div>
+    }
+</div>
