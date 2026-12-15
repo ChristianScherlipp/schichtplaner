@@ -1,5 +1,9 @@
 @use 'abstract/variables' as *;
 
+:host {
+    display: inline-flex;
+}
+
 .icon-button {
     display: inline-flex;
     align-items: center;
