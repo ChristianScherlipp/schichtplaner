@@ -1,2 +1,16 @@
-<!-- Suchfeld -->
-<p>search-input works!</p>
+<div class="search-input" role="search">
+    <input 
+        #field
+        class="search-input__field"
+        type="text"
+        [attr.aria-label]="ariaLabel()"
+        [placeholder]="placeholder()"
+        [value]="text()"
+        (input)="text.set(field.value)"
+        (keydown.enter)="search()"
+    />
+    @if (text()) {
+        <span class="search-input__divider" aria-hidden="true"></span>
+        <app-icon-button icon="delete" ariaLabel="Suche leeren" (clicked)="clear()" />
+    }
+</div>

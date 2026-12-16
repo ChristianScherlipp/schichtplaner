@@ -1,6 +1,7 @@
 export const ICON_FILES = {
     bell: 'header/bell.svg',
     close: 'actions/close.svg',
+    delete: 'actions/delete.svg',
     dropdown: 'actions/arrow_drop_down.svg',
     next: 'actions/chevron_forward.svg',
     previous: 'actions/chevron_backward.svg',

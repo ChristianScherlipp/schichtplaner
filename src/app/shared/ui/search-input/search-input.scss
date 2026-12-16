@@ -1,0 +1,46 @@
+@use 'abstract/variables' as *;
+
+.search-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 2.75rem;
+    border-radius: 6px;
+    background-color: $color-structure;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border: 1px solid $color-lines;
+        border-radius: 6px;
+        pointer-events: none;
+    }
+
+    &:has(.search-input__field:focus-visible) {
+        outline: 2px solid $color-Accent-early-shift;
+        outline-offset: 2px;
+    }
+
+    &__field {
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        padding: 0 $space-m;
+        border: 0;
+        background-color: transparent;
+        color: $color-text;
+        font-size: 1rem;
+        outline: none;
+
+        &::placeholder {
+            color: $color-text-damped;
+        }
+    }
+
+    &__divider {
+        width: 1px;
+        height: 24px;
+        background-color: $color-lines;
+    }
+}
