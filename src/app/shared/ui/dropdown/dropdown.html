@@ -1,2 +1,44 @@
-<!-- Auswahlliste -->
-<p>dropdown works!</p>
+<div class="dropdown">
+  <button
+    class="dropdown__trigger"
+    type="button"
+    role="combobox"
+    aria-haspopup="listbox"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="uid + '-list'"
+    [attr.aria-activedescendant]="open() ? uid + '-option-' + activeIndex() : null"
+    [attr.aria-label]="ariaLabel() + ': ' + currentLabel()"
+    (click)="toggle()"
+    (blur)="close()"
+    (keydown.arrowdown)="onArrow($event, 1)"
+    (keydown.arrowup)="onArrow($event, -1)"
+    (keydown.enter)="onConfirm($event)"
+    (keydown.space)="onConfirm($event)"
+    (keydown.escape)="close()"
+  >
+    <span class="dropdown__label">{{ currentLabel() }}</span>
+    <span class="dropdown__arrow" [style.--icon]="arrowMask" aria-hidden="true"></span>
+  </button>
+  @if (open()) {
+    <ul
+      class="dropdown__list"
+      role="listbox"
+      [id]="uid + '-list'"
+      [attr.aria-label]="ariaLabel()"
+      (mousedown)="$event.preventDefault()"
+    >
+      @for (item of items(); track item.id) {
+        <li
+          class="dropdown__option"
+          role="option"
+          [id]="uid + '-option-' + $index"
+          [class.dropdown__option--active]="$index === activeIndex()"
+          [attr.aria-selected]="item.id === selected()"
+          (click)="choose(item.id)"
+        >
+          {{ item.label }}
+        </li>
+      }
+    </ul>
+  }
+</div>

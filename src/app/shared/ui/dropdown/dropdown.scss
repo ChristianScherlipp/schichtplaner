@@ -1,0 +1,80 @@
+@use 'abstract/variables' as *;
+
+:host {
+  display: inline-block;
+}
+
+.dropdown {
+  position: relative;
+
+  &__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-s;
+    min-width: 12rem;
+    height: 2.75rem;
+    padding: 0 $space-m;
+    border: 1px solid $color-lines;
+    border-radius: 0.375rem;
+    background-color: $color-structure;
+    color: $color-text;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: $color-surface-buttons;
+    }
+
+    &:focus-visible {
+      outline: 2px solid$color-Accent-early-shift;
+      outline-offset: 2px;
+    }
+  }
+
+  &__arrow {
+    width: 24px;
+    height: 24px;
+    background-color: currentColor;
+    mask-image: var(--icon);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+  }
+
+  &__list {
+    position: absolute;
+    top: calc(100% + $space-xs);
+    left: 0;
+    z-index: 10;
+    min-width: 100%;
+    margin: 0;
+    padding: $space-xs 0;
+    list-style: none;
+    border: 1px solid $color-lines;
+    border-radius: 0.375rem;
+    background-color: $color-structure;
+  }
+
+  &__option {
+    padding: $space-s $space-m;
+    color: $color-text;
+    cursor: pointer;
+
+    &:hover,
+    &--active {
+      background-color: $color-surface-buttons;
+    }
+
+    &--active {
+      outline: 2px solid $color-text;
+      outline-offset: -2px;
+    }
+
+    &[aria-selected='true'] {
+      background-color: $color-Accent-early-shift;
+      color: $color-text-accent;
+    }
+  }
+}
