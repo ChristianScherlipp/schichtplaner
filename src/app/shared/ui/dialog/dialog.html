@@ -1,2 +1,12 @@
-<!-- Fenster über der Seite -->
-<p>dialog works!</p>
+<dialog #dialog class="dialog" [attr.aria-labelledby]="titleId" (close)="close()">
+    <header class="dialog__header">
+        <h2 class="dialog__title" [id]="titleId">{{ heading() }}</h2>
+        <app-icon-button icon="close" ariaLabel="Dialog schließen" (clicked)="close()" />
+    </header>
+    <div class="dialog__body">
+        <ng-content />
+    </div>
+    <footer class="dialog__actions">
+        <ng-content select="[dialog-actions]" />
+    </footer>
+</dialog>
