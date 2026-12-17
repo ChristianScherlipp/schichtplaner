@@ -1,2 +1,21 @@
-<!-- Liste aller Konflikte -->
-<p>conflict-panel works!</p>
+<section class="conflict-panel" aria-labelledby="conflict-panel-title">
+    <header class="conflict-panel__header">
+        <h2 class="conflict-panel__title" id="conflict-panel-title">Konflikte</h2>
+        <app-badge [label]="count()" [variant]="badgeVariant()" />
+    </header>
+    @if (count() === 0) {
+        <p class="conflict-panel__empty" role="status">Keine Konflikte</p>
+    } @else {
+        <ul class="conflict-panel__list">
+            @for (entry of conflicts(); track entry.id) {
+                <li>
+                    <button class="conflict-panel__item" type="button" (click)="select(entry)">
+                        <span class="conflict-panel__employee">{{ entry.employeeName }}</span>
+                        <span class="conflict-panel__rule">{{ entry.ruleLabel }}</span>
+                        <span class="conflict-panel__time">{{ entry.time }}</span>
+                    </button>
+                </li>
+            }
+        </ul>
+    }
+</section>
