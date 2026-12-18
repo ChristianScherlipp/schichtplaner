@@ -13,6 +13,7 @@ export class NavItem {
   readonly label = input.required<string>();
   readonly route = input.required<string>();
   readonly icon = input<IconName>();
+  readonly expanded = input<boolean>();
 
   protected readonly mask = computed(() => {
     const name = this.icon();

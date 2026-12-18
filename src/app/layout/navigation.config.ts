@@ -1,14 +1,14 @@
 import { IconName } from "../shared/ui/icon-button/icons";
 
 // menu items and submenu
-export interface NavgationItem {
+export interface NavigationItem {
     label: string;
     icon?: IconName;
     route: string;
-    children?: NavgationItem[];
+    children?: NavigationItem[];
 }
 
-export const NAVIGATION: NavgationItem[] = [
+export const NAVIGATION: NavigationItem[] = [
     { label: 'Dashboard', icon: 'dashboard', route: '/dashboard' },
     {
         label: 'Schichtplan',
