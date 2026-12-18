@@ -1,0 +1,42 @@
+@use 'abstract/variables' as *;
+
+:host {
+    display: block;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: $space-m;
+    min-height: 2.75rem;
+    padding: $space-s $space-l;
+    border-left: 3px solid transparent;
+    color: $color-text;
+    text-decoration: none;
+    transition: background-color 0.2s;
+
+    &:hover {
+        background-color: $color-surface-buttons;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $color-Accent-early-shift;
+        outline: 2px;
+    }
+
+    &--active {
+        border-left-color: $color-Accent-early-shift;
+        background-color: $color-surface-buttons;
+        color: $color-Accent-early-shift;
+    }
+
+    &__icon {
+        width: 1.5rem;
+        height: 1.5rem;
+        background-color: currentColor;
+        mask-image: var(--icon);
+        mask-repeat: no-repeat;
+        mask-position: center;
+        mask-size: contain;
+    }
+}

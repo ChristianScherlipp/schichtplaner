@@ -1,20 +1,22 @@
+import { IconName } from "../shared/ui/icon-button/icons";
+
 // menu items and submenu
-export interface NavItem {
+export interface NavgationItem {
     label: string;
-    icon: string;
+    icon?: IconName;
     route: string;
-    children?: NavItem[];
+    children?: NavgationItem[];
 }
 
-export const NAVIGATION: NavItem[] = [
+export const NAVIGATION: NavgationItem[] = [
     { label: 'Dashboard', icon: 'dashboard', route: '/dashboard' },
     {
         label: 'Schichtplan',
         icon: 'calendar',
-        route:'/schedule',
+        route: '/schedule',
         children: [
-            { label: 'Wochenplan', icon: '', route: '/schedule/week' },
-            { label: 'Abwesenheiten', icon: '', route: '/schedule/absences' }
+            { label: 'Wochenplan', route: '/schedule/week' },
+            { label: 'Abwesenheiten', route: '/schedule/absences' }
         ],
     },
     { label: 'Mitarbeiter', icon: 'person', route: '/employees' },
@@ -22,4 +24,4 @@ export const NAVIGATION: NavItem[] = [
     { label: 'Konflikte', icon: 'warning', route: '/conflicts' },
     { label: 'Berichte', icon: 'report', route: '/reports' },
     { label: 'Einstellungen', icon: 'settings', route: '/settings' },
-]
+];

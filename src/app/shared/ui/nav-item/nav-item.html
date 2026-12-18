@@ -1,2 +1,6 @@
-<!-- Menü-Eintrag mit Icon -->
-<p>nav-item works!</p>
+<a class="nav-item" [routerLink]="route()" routerLinkActive="nav-item--active" ariaCurrentWhenActive="page">
+    @if (mask(); as icon) {
+        <span class="nav-item__icon" [style.--icon]="icon" aria-hidden="true"></span>
+    }
+    <span class="nav-item__label">{{ label() }}</span>
+</a>
