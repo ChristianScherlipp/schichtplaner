@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input, model, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
 
 export interface ButtonGroupOption {
     id: string;
@@ -20,11 +20,4 @@ export class ButtonGroup {
     protected select(id: string): void {
         this.selected.set(id);
     }
-
-    protected readonly zoom = signal('week');
-protected readonly zoomOptions = [
-  { id: 'day', label: 'Tag' },
-  { id: 'week', label: 'Woche' },
-  { id: 'month', label: 'Monat' },
-];
 }

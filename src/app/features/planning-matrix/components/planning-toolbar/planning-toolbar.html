@@ -1,2 +1,14 @@
-<!-- Datum, Zoom, Suche, Filter -->
-<p>planning-toolbar works!</p>
+<div class="planning-toolbar" role="group" aria-label="Planungsansicht und Filter">
+    <div class="planning-toolbar__range">
+        <app-icon-button icon="previous" ariaLabel="Zeitraum zurück" (clicked)="previous.emit()" />
+        <span class="planning-toolbar__range-label">{{ rangeLabel() }}</span>
+        <app-icon-button icon="next" ariaLabel="Zeitraum vor" (clicked)="next.emit()" />
+    </div>
+    <app-button-group [options]="viewOptions" ariaLabel="Ansicht" [(selected)]="view" />
+    <app-dropdown [options]="stations()" ariaLabel="Station" [(selected)]="station" />
+    <app-search-input class="planning-toolbar__search" ariaLabel="Mitarbeiter suchen" placeholder="Name, Station oder Qualifikation" (searched)="searched.emit($event)" />
+    <div class="planning-toolbar__actions">
+        <app-badge [label]="conflictLabel()" [variant]="conflictVariant()" />
+        <app-button label="Schicht anlegen" variant="primary" (clicked)="createRequested.emit()" />
+    </div>
+</div>

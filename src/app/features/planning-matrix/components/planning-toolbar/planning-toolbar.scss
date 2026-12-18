@@ -1,0 +1,39 @@
+@use 'abstract/variables' as *;
+
+:host {
+    display: block;
+}
+
+.planning-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-s $space-xl;
+    padding: $space-s $space-xl;
+    background-color: $color-structure;
+    border-bottom: 1px solid $color-lines;
+
+    &__range {
+        display: flex;
+        align-items: center;
+        gap: $space-s $space-xl;
+    }
+
+    &__range-label {
+        flex: 1 1 14rem;
+        text-align: center;
+        color: $color-text;
+    }
+
+    &__search {
+        flex: 1 1 16rem;
+        max-width: 25rem;
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: $space-s $space-xl;
+        margin-left: auto;
+    }
+}
