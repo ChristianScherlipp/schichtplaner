@@ -1,0 +1,21 @@
+@use 'abstract/variables' as *;
+
+:host {
+    display: block;
+}
+
+.app-shell {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    min-height: 100vh;
+    background-color: $color-basic;
+
+    &__nav {
+        grid-row: 1 / -1;
+    }
+
+    &__content {
+        padding: $space-xl;
+    }
+}

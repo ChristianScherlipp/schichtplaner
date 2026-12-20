@@ -1,4 +1,8 @@
-<!-- Rahmen um jede Seite -->
-<!-- Navigation plus router-outlet -->
-<router-outlet />
+<div class="app-shell">
+    <app-main-nav class="app-shell__nav" />
+    <app-top-bar class="app-shell__top-bar" [initials]="initials" [unreadCount]="unreadCount" />
+    <main class="app-shell__content">
+        <router-outlet />
+    </main>
+</div>
 <app-toast />
