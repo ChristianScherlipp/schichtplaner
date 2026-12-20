@@ -1,2 +1,9 @@
-<!-- Benachrichtigungen, Hilfe, Konto -->
-<p>top-bar works!</p>
+<header class="top-bar">
+    <div class="top-bar__bell">
+        <app-icon-button icon="bell" [ariaLabel]="bellLabel()" (clicked)="notificationClicked.emit()" />
+        @if (unreadCount() > 0) {
+            <app-badge [label]="unreadCount()" variant="conflict" />
+        }
+    </div>
+    <span class="top-bar__avatar" role="img" aria-label="Konto">{{ initials() }}</span>
+</header>

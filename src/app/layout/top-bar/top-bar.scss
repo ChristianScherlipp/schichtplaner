@@ -1,0 +1,32 @@
+@use 'abstract/variables' as *;
+
+:host {
+    display: block;
+}
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding: $space-m $space-xl;
+    background-color: $color-structure;
+    border-bottom: 1px solid $color-lines;
+
+    &__bell {
+        display: flex;
+        align-items: center;
+        gap: $space-s;
+    }
+
+    &__avatar {
+        display: grid;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        background-color: $color-Accent-early-shift;
+        color: $color-text-accent;
+        font-weight: 700;
+    }
+}
