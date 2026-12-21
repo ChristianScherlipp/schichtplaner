@@ -8,7 +8,6 @@
                     [route]="item.route"
                     [icon]="item.icon"
                     [expanded]="item.children ? isOpen(item) : undefined"
-                    (click)="select(item)"
                 />
                 @if (item.children && isOpen(item)) {
                     <ul class="main-nav__children">

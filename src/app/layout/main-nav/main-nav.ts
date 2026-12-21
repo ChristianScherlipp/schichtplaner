@@ -1,6 +1,9 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { NavItem } from '../../shared/ui/nav-item/nav-item';
 import { NAVIGATION, NavigationItem } from '../navigation.config';
+import { NavigationEnd, Router } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { filter, map } from 'rxjs';
 
 @Component({
   imports: [NavItem],
@@ -11,13 +14,19 @@ import { NAVIGATION, NavigationItem } from '../navigation.config';
 })
 export class MainNav {
   protected readonly items = NAVIGATION;
-  protected readonly openGroup = signal<string | null>(null);
+
+  private readonly router = inject(Router);
 
   protected isOpen(item: NavigationItem): boolean {
-    return this.openGroup() === item.route;
+    const current =this.url();
+    return current === item.route ||current.startsWith(`${item.route}/`);
   }
 
-  protected select(item: NavigationItem): void {
-    this.openGroup.set( item.children ? item.route : null);
-  }
+  private readonly url = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map(() => this.router.url),
+    ),
+    { initialValue: this.router.url },
+  );
 }
