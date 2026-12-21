@@ -12,7 +12,7 @@
                 @if (item.children && isOpen(item)) {
                     <ul class="main-nav__children">
                         @for (child of item.children; track child.route) {
-                            <li><app-nav-item class="main-nav__child" [label]="child.label" [route]="child.route" /></li>
+                            <li><app-nav-item [child]="true" [label]="child.label" [route]="child.route" /></li>
                         }
                     </ul>
                 }

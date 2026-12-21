@@ -9,7 +9,7 @@ describe('NavItem', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [NavItem],
-      providers: [provideRouter([{ path: 'dashboard', children: [] }])]
+      providers: [provideRouter([{ path: 'dashboard', children: [] }])],
     }).compileComponents();
     fixture = TestBed.createComponent(NavItem);
     fixture.componentRef.setInput('label', 'Dashboard');
@@ -39,5 +39,21 @@ describe('NavItem', () => {
     const link = element.querySelector('a');
     expect(link?.classList.contains('nav-item--active')).toBe(true);
     expect(link?.getAttribute('aria-current')).toBe('page');
+  });
+
+  it('marks the link as child only when asked', async () => {
+    expect(element.querySelector('a')?.classList.contains('nav-item--child')).toBe(false);
+    fixture.componentRef.setInput('child', true);
+    await fixture.whenStable();
+    expect(element.querySelector('a')?.classList.contains('nav-item--child')).toBe(true);
+  });
+
+  it('uses the child active class instead of the default one', async () => {
+    fixture.componentRef.setInput('child', true);
+    await TestBed.inject(Router).navigateByUrl('/dashboard');
+    await fixture.whenStable();
+    const classes = element.querySelector('a')?.classList;
+    expect(classes?.contains('nav-item--child-active')).toBe(true);
+    expect(classes?.contains('nav-item--active')).toBe(false);
   });
 });

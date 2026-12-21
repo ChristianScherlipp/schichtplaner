@@ -14,9 +14,14 @@ export class NavItem {
   readonly route = input.required<string>();
   readonly icon = input<IconName>();
   readonly expanded = input<boolean>();
+  readonly child = input(false);
 
   protected readonly mask = computed(() => {
     const name = this.icon();
     return name ? `url(assets/icons/${ICON_FILES[name]})` : null;
   });
+
+  protected readonly activeClass = computed(() => 
+    this.child() ? 'nav-item--child-active' : 'nav-item--active',
+  );
 }

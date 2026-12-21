@@ -21,13 +21,26 @@
 
     &:focus-visible {
         outline: 2px solid $color-Accent-early-shift;
-        outline: 2px;
     }
 
     &--active {
         border-left-color: $color-Accent-early-shift;
         background-color: $color-surface-buttons;
-        color: $color-Accent-early-shift;
+        color: $color-Accent-early-shift;    
+    }
+    
+    &--child {
+        min-height: 2rem;
+        margin-inline: $space-s;
+        padding-left: 2.75rem;
+        border-radius: 0.375rem;
+        color: $color-text-damped;
+        font-size: 1rem;
+    }
+
+    &--child-active {
+        background-color: $color-demand-met-area;
+        color: $color-demand-met;
     }
 
     &__icon {
