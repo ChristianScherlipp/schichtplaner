@@ -1,2 +1,12 @@
-<!-- Tage und Stunden oben -->
-<p>timeline-header works!</p>
+<div class="timeline-header">
+    @for (day of days(); track day.time) {
+        <div class="timeline-header__day" [style.width.px]="dayWidth">
+            <span class="timeline-header__date">{{ day.label }}</span>
+            <div class="timeline-header__hours">
+                @for (hour of hours; track hour) {
+                    <span class="timeline-header__hour">{{ hour.toString().padStart(2, '0') }}</span>
+                }
+            </div>
+        </div>
+    }
+</div>
