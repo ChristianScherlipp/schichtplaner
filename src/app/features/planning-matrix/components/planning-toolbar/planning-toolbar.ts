@@ -26,6 +26,7 @@ export class PlanningToolbar {
   readonly createRequested = output<void>();
 
   protected readonly viewOptions: ButtonGroupOption[] = [
+    { id: 'hour', label: 'Stunde' },
     { id: 'day', label: 'Tag' },
     { id: 'week', label: 'Woche' },
     { id: 'month', label: 'Monat' },
