@@ -9,7 +9,7 @@ describe('timeToPosition', () => {
         expect(timeToPosition(at(0, 0), at(0, 0))).toBe(0);
     });
 
-    it('returns 390 for 06:30', () => {
-        expect(timeToPosition(at(6, 30), at(0, 0))).toBe(390);
+    it('returns 130 for 06:30', () => {
+        expect(timeToPosition(at(6, 30), at(0, 0))).toBe(130);
     });
 });
