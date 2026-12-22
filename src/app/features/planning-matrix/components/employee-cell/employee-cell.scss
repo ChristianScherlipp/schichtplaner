@@ -1,0 +1,39 @@
+@use 'abstract/variables' as *;
+
+:host {
+    display: block;
+}
+
+.employee-cell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    column-gap: $space-s;
+    width: 15rem;
+    height: 3.75rem;
+    padding-inline: $space-m;
+    background-color: $color-structure;
+    border-bottom: 1px solid $color-lines;
+    
+    &__name,
+    &__hours {
+        font-weight: 600;
+    }
+
+    &__qualifications,
+    &__balance {
+        color: $color-text-damped;
+        font-size: 0.875rem;
+    }
+
+    &__hours,
+    &__balance {
+        text-align: right;
+    }
+
+    &__qualifications {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
