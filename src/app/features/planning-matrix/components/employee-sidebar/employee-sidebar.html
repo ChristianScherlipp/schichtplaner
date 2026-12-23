@@ -1,2 +1,11 @@
-<!-- feste Mitarbeiterspalte links -->
-<p>employee-sidebar works!</p>
+<div class="employee-sidebar">
+    <p class="employee-sidebar__title">{{ title() }}</p>
+    @for (row of rows(); track row.id) {
+        <app-employee-cell
+            [name]="row.name"
+            [qualifications]="row.qualifications"
+            [hours]="row.hours"
+            [balance]="row.balance"
+        />
+    }
+</div>

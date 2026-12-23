@@ -1,9 +1,24 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { EmployeeCell } from '../employee-cell/employee-cell';
+
+export interface EmployeeRow {
+  id: string;
+  name: string;
+  qualifications: string;
+  hours: number;
+  balance: number;
+}
 
 @Component({
-  imports: [],
+  imports: [EmployeeCell],
   selector: 'app-employee-sidebar',
   styleUrl: './employee-sidebar.scss',
   templateUrl: './employee-sidebar.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class EmployeeSidebar {}
+export class EmployeeSidebar {
+  readonly rows = input.required<EmployeeRow[]>();
+  readonly total = input.required<number>();
+
+  protected readonly title = computed(() => `Mitarbeiter (${this.rows().length} von ${this.total()})`);
+}

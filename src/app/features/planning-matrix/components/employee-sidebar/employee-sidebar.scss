@@ -1,0 +1,18 @@
+@use 'abstract/variables' as *;
+
+:host {
+    display: block;
+    width: 15rem;
+}
+
+.employee-sidebar {
+    &__title {
+        display: flex;
+        align-items: center;
+        height: 3.5rem;
+        padding-inline: $space-m;
+        background-color: $color-structure;
+        border-bottom: 1px solid $color-lines;
+        font-size: 1rem;
+    }
+}
