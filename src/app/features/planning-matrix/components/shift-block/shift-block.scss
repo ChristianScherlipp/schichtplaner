@@ -1,0 +1,31 @@
+@use 'abstract/variables' as *;
+
+:host {
+    display: contents;
+}
+
+.shift-block {
+    position: absolute;
+    top: $space-xs;
+    bottom: $space-xs;
+    display: flex;
+    align-items: center;
+    padding-inline: $space-s;
+    border-radius: 0.25rem;
+    color: $color-text-accent;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    overflow: hidden;
+
+    &--early {
+        background-color: $color-Accent-early-shift;
+    }
+
+    &--late {
+        background-color: $color-late-shift;
+    }
+
+    &--night {
+        background-color: $color-night-shift;
+    }
+}
