@@ -1,2 +1,5 @@
-<!-- Zeitzeile eines Mitarbeiters -->
-<p>matrix-row works!</p>
+<div class="matrix-row" [style.width.px]="width()">
+    @for (shift of shifts(); track shift.id) {
+        <app-shift-block [start]="shift.start" [end]="shift.end" [gridStart]="gridStart()" /> 
+    }
+</div>

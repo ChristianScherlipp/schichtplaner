@@ -1,21 +1,36 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatrixRow } from './matrix-row';
 
+const at = (day: number, hour: number, minute: number): number =>
+  new Date(2026, 11, day, hour, minute).getTime();
+
+const shift = (id: string, day: number) => ({
+  id, employeeId: 'e1', stationId: 's1', start: at(day, 5, 45), end: at(day, 14, 15),
+});
+
 describe('MatrixRow', () => {
-  let component: MatrixRow;
   let fixture: ComponentFixture<MatrixRow>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [MatrixRow],
-    }).compileComponents();
+  const bars = (): NodeListOf<HTMLElement> => fixture.nativeElement.querySelectorAll('.shift-block');
 
+  beforeEach(async () => {
     fixture = TestBed.createComponent(MatrixRow);
-    component = fixture.componentInstance;
+    fixture.componentRef.setInput('shifts', [shift('1', 7), shift('2', 8)]);
+    fixture.componentRef.setInput('gridStart', at(7, 0, 0));
     await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('renders one bar per shift', () => {
+    expect(bars().length).toBe(2);
+  });
+
+  it('places the bars on their days', () => {
+    expect(bars()[0].style.left).toBe('115px');
+    expect(bars()[1].style.left).toBe('595px');
+  });
+
+  it('is as wide as all days', () => {
+    const row: HTMLElement = fixture.nativeElement.querySelector('.matrix-row');
+    expect(row.style.width).toBe('3360px');
   });
 });
