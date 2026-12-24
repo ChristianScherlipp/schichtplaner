@@ -9,7 +9,15 @@ describe('ViewportRangeService', () => {
     service = TestBed.inject(ViewportRangeService);
   });
 
-  it('should be created', () => {
-    expect(service).toBeTruthy();
+  it('adds a buffer around the visible rows', () => {
+    expect(service.visibleRange(600, 800, 60, 214, 3)).toEqual({ start: 7, end: 27 });
+  });
+
+  it('does not start before the first row', () => {
+    expect(service.visibleRange(0, 800, 60, 214, 3)).toEqual({ start: 0, end: 17 });
+  });
+
+  it('does not end after the last row', () => {
+    expect(service.visibleRange(12500, 800, 60, 214, 3)).toEqual({ start: 205, end: 214 });
   });
 });
