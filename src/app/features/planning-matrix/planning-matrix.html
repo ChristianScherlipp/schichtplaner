@@ -1,2 +1,9 @@
-<!-- Seite, setzt alles zusammen -->
-<p>planning-matrix works!</p>
+<div class="planning-matrix">
+    <app-employee-sidebar [rows]="entries" [total]="entries.length" />
+    <div class="planning-matrix__timeline">
+        <app-timeline-header [start]="gridStart" />
+        @for (entry of entries; track entry.id) {
+            <app-matrix-row [shifts]="entry.shifts" [gridStart]="gridStart" />
+        }
+    </div>
+</div>
