@@ -13,7 +13,7 @@ interface MatrixEntry extends EmployeeRow {
 }
 
 const DAY_COUNT = 7;
-const ALL_SHIFTS = createShifts(10, DAY_COUNT);
+const ALL_SHIFTS = createShifts(20, DAY_COUNT);
 
 function qualificationNames(ids: string[]): string {
   return QUALIFICATIONS.filter((q) => ids.includes(q.id)).map((q) => q.name).join(', ');
@@ -41,5 +41,5 @@ function toEntry(employee: Employee): MatrixEntry {
 })
 export class PlanningMatrix {
   protected readonly gridStart = new Date(2026, 11, 7).getTime();
-  protected readonly entries = createEmployees(10).map(toEntry);
+  protected readonly entries = createEmployees(20).map(toEntry);
 }

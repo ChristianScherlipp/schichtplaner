@@ -15,7 +15,7 @@ describe('PlanningMatrix', () => {
 
   it('renders one row per employee', () => {
     const rows = fixture.nativeElement.querySelectorAll('app-matrix-row');
-    expect(rows.length).toBe(10);
+    expect(rows.length).toBe(20);
   });
 
   it('gives every row its shifts', () => {

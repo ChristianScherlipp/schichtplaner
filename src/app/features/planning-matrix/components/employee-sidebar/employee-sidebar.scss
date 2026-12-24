@@ -3,12 +3,17 @@
 :host {
     display: block;
     width: 15rem;
+    position: sticky;
+    left: 0;
+    z-index: 2;
 }
 
 .employee-sidebar {
     &__title {
         display: flex;
         align-items: center;
+        position: sticky;
+        top: 0;
         height: 3.5rem;
         padding-inline: $space-m;
         background-color: $color-structure;

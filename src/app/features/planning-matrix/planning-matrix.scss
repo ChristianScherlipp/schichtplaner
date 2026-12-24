@@ -1,9 +1,12 @@
+:host {
+    display: block;
+    height: 100%;
+}
+
 .planning-matrix {
     display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr) ;
+    grid-template-columns: 15rem max-content;
     align-items: start;
-
-    &__timeline {
-        overflow-x: auto;
-    }
+    height: 100%;
+    overflow:auto;
 }
