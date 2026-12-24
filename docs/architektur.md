@@ -3,7 +3,7 @@
 Stand 10.12.2026, Planung.
 
 ## Technik
-Angular mit Standalone-Komponenten, Signals, `computed` und `OnPush`, NgRx SignalStore, Angular CDK als Grundlage fürs Scrollen, TypeScript und SCSS.
+Angular mit Standalone-Komponenten, Signals, `computed` und `OnPush`, NgRx SignalStore, TypeScript und SCSS.
 
 ## Schichten
 
@@ -33,6 +33,7 @@ Start und Ende sind vollständige Zeitpunkte. Die Daten liegen flach nach ID vor
 ## Entscheidungen
 - Nur sichtbare Zeilen und Zeitbereiche liegen im DOM, plus ein Puffer.
 - Das Zusammenspiel von horizontalem und vertikalem Scrollen wird selbst gebaut.
+- Virtual Scrolling berechnet die sichtbaren Zeilen selbst (`viewport-range.service.ts`) statt mit dem Virtual Scroll des Angular CDK. Grund:        Kalenderkopf und Mitarbeiterspalte bleiben per `position: sticky` in einem gemeinsamen Scrollbereich stehen, und die Logik bleibt   klein und testbar (entschieden am 24.12.2026).
 - Rasterlinien per CSS statt einzelner Zellen.
 - Keine Bibliothek für Datum und Zeit.
 - Speicherung im Browser. Der Zugriff liegt in `data-access`, damit später ein Backend möglich ist.
