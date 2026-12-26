@@ -7,9 +7,9 @@ export interface Range {
 
 @Service()
 export class ViewportRangeService {
-    visibleRange(scrollTop: number, viewportHeight: number, rowHeight: number, total: number, buffer: number): Range {
-        const first = Math.floor(scrollTop / rowHeight);
-        const count = Math.ceil(viewportHeight / rowHeight);
+    visibleRange(offset: number, viewportSize: number, itemSize: number, total: number, buffer: number): Range {
+        const first = Math.floor(offset / itemSize);
+        const count = Math.ceil(viewportSize / itemSize);
 
         return {
             start: Math.max(0, first - buffer),
