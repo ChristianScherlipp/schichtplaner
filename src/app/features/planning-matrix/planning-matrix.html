@@ -1,7 +1,7 @@
 <div class="planning-matrix" (scroll)="onScroll($event)">
     <app-employee-sidebar [rows]="visibleEntries()" [total]="entries.length" [shown]="entries.length" [topSpace]="topSpace()" [bottomSpace]="bottomSpace()" />
     <div class="planning-matrix__timeline">
-        <app-timeline-header [start]="gridStart" />
+        <app-timeline-header [style.padding-left.px]="headerSpace()" [start]="windowStart()" [dayCount]="visibleDayCount()" />
         <div [style.height.px]="topSpace()"></div>
             @for (entry of visibleEntries(); track entry.id) {
                 <app-matrix-row [shifts]="entry.shifts" [gridStart]="gridStart" />

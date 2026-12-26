@@ -39,6 +39,12 @@ function toEntry(employee: Employee): MatrixEntry {
   };
 }
 
+function dayStart(gridStart: number, offset: number): number {
+  const date = new Date(gridStart);
+  date.setDate(date.getDate() + offset);
+  return date.getTime();
+}
+
 @Component({
   imports: [EmployeeSidebar, TimelineHeader, MatrixRow],
   selector: 'app-planning-matrix',
@@ -64,8 +70,17 @@ export class PlanningMatrix {
     this.rangeService.visibleRange(this.scrollLeft(), this.viewportWidth(), DAY_WIDTH, DAY_COUNT, DAY_BUFFER)
   );
 
+  protected readonly windowStart = computed(() => dayStart(this.gridStart, this.dayRange().start));
+  protected readonly windowEnd = computed(() => dayStart(this.gridStart, this.dayRange().end));
+  protected readonly visibleDayCount = computed(() => this.dayRange().end - this.dayRange().start);
+  protected readonly headerSpace = computed(() => this.dayRange().start * DAY_WIDTH)
   protected readonly visibleEntries = computed(() => 
-    this.entries.slice(this.range().start, this.range().end),
+    this.entries.slice(this.range().start, this.range().end).map((entry) => ({
+      ...entry,
+      shifts: entry.shifts.filter(
+        (shift) => shift.end > this.windowStart() && shift.start < this.windowEnd(),
+      ),
+    })),
   );
   protected readonly topSpace = computed(() => this.range().start * ROW_HEIGHT);
   protected readonly bottomSpace = computed(

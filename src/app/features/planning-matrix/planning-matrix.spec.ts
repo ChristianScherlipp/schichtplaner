@@ -18,9 +18,9 @@ describe('PlanningMatrix', () => {
     expect(rows.length).toBe(17);
   });
 
-  it('gives every row its shifts', () => {
+  it('shows only the shifts of the visible days', () => {
     const firstRow: HTMLElement = fixture.nativeElement.querySelector('app-matrix-row');
-    expect(firstRow.querySelectorAll('.shift-block').length).toBe(5);
+    expect(firstRow.querySelectorAll('.shift-block').length).toBe(4);
   });
 
 
