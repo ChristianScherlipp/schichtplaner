@@ -8,6 +8,7 @@ import { workingHours } from '../../core/time-math/duration';
 import { hoursBalance } from '../../core/rules-engine/hours-balance';
 import { Employee } from '../../core/models/employee.model';
 import { ViewportRangeService } from './services/viewport-range.service';
+import { PIXELS_PER_HOUR } from '../../core/time-math/time.constants';
 
 interface MatrixEntry extends EmployeeRow {
   shifts: Shift[];
@@ -18,6 +19,8 @@ const EMPLOYEE_COUNT = 214
 const ALL_SHIFTS = createShifts(EMPLOYEE_COUNT, DAY_COUNT);
 const ROW_HEIGHT = 60; // must match 3.75rem in matrix-row and employee-cell
 const BUFFER = 3;
+const DAY_WIDTH = 24 * PIXELS_PER_HOUR;
+const DAY_BUFFER = 1;
 
 function qualificationNames(ids: string[]): string {
   return QUALIFICATIONS.filter((q) => ids.includes(q.id)).map((q) => q.name).join(', ');
@@ -46,14 +49,21 @@ function toEntry(employee: Employee): MatrixEntry {
 export class PlanningMatrix {
   protected readonly gridStart = new Date(2026, 11, 7).getTime();
   protected readonly entries = createEmployees(EMPLOYEE_COUNT).map(toEntry);
-
+  
   private readonly rangeService = inject(ViewportRangeService);
   protected readonly scrollTop = signal(0);
   protected readonly viewportHeight = signal(800);
+  protected readonly scrollLeft = signal(0);
+  protected readonly viewportWidth = signal(1200);
 
   protected readonly range = computed(() => 
     this.rangeService.visibleRange(this.scrollTop(), this.viewportHeight(), ROW_HEIGHT, this.entries.length , BUFFER),
   );
+
+  protected readonly dayRange = computed(() => 
+    this.rangeService.visibleRange(this.scrollLeft(), this.viewportWidth(), DAY_WIDTH, DAY_COUNT, DAY_BUFFER)
+  );
+
   protected readonly visibleEntries = computed(() => 
     this.entries.slice(this.range().start, this.range().end),
   );
@@ -66,5 +76,7 @@ export class PlanningMatrix {
     const element = event.target as HTMLElement;
     this.scrollTop.set(element.scrollTop);
     this.viewportHeight.set(element.clientHeight);
+    this.scrollLeft.set(element.scrollLeft);
+    this.viewportWidth.set(element.clientWidth)
   }
 }
