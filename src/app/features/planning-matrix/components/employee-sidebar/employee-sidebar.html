@@ -1,5 +1,6 @@
 <div class="employee-sidebar">
     <p class="employee-sidebar__title">{{ title() }}</p>
+    <div [style.height.px]="topSpace()"></div>
     @for (row of rows(); track row.id) {
         <app-employee-cell
             [name]="row.name"
@@ -8,4 +9,5 @@
             [balance]="row.balance"
         />
     }
+    <div [style.height.px]="bottomSpace()"></div>
 </div>

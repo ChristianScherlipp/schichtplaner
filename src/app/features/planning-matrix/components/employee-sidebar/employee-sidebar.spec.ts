@@ -15,6 +15,7 @@ describe('EmployeeSidebar', () => {
     fixture = TestBed.createComponent(EmployeeSidebar);
     fixture.componentRef.setInput('rows', rows);
     fixture.componentRef.setInput('total', 214);
+    fixture.componentRef.setInput('shown', 2)
     element = fixture.nativeElement;
     await fixture.whenStable();
   });

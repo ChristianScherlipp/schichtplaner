@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { EmployeeRow, EmployeeSidebar } from './components/employee-sidebar/employee-sidebar';
 import { Shift } from '../../core/models/shift.model';
 import { createEmployees, createShifts, QUALIFICATIONS } from '../../data-access/mock/mock-data.generator';
@@ -7,13 +7,17 @@ import { MatrixRow } from './components/matrix-row/matrix-row';
 import { workingHours } from '../../core/time-math/duration';
 import { hoursBalance } from '../../core/rules-engine/hours-balance';
 import { Employee } from '../../core/models/employee.model';
+import { ViewportRangeService } from './services/viewport-range.service';
 
 interface MatrixEntry extends EmployeeRow {
   shifts: Shift[];
 }
 
 const DAY_COUNT = 7;
-const ALL_SHIFTS = createShifts(20, DAY_COUNT);
+const EMPLOYEE_COUNT = 214
+const ALL_SHIFTS = createShifts(EMPLOYEE_COUNT, DAY_COUNT);
+const ROW_HEIGHT = 60; // must match 3.75rem in matrix-row and employee-cell
+const BUFFER = 3;
 
 function qualificationNames(ids: string[]): string {
   return QUALIFICATIONS.filter((q) => ids.includes(q.id)).map((q) => q.name).join(', ');
@@ -41,5 +45,26 @@ function toEntry(employee: Employee): MatrixEntry {
 })
 export class PlanningMatrix {
   protected readonly gridStart = new Date(2026, 11, 7).getTime();
-  protected readonly entries = createEmployees(20).map(toEntry);
+  protected readonly entries = createEmployees(EMPLOYEE_COUNT).map(toEntry);
+
+  private readonly rangeService = inject(ViewportRangeService);
+  protected readonly scrollTop = signal(0);
+  protected readonly viewportHeight = signal(800);
+
+  protected readonly range = computed(() => 
+    this.rangeService.visibleRange(this.scrollTop(), this.viewportHeight(), ROW_HEIGHT, this.entries.length , BUFFER),
+  );
+  protected readonly visibleEntries = computed(() => 
+    this.entries.slice(this.range().start, this.range().end),
+  );
+  protected readonly topSpace = computed(() => this.range().start * ROW_HEIGHT);
+  protected readonly bottomSpace = computed(
+    () => (this.entries.length - this.range().end) * ROW_HEIGHT, 
+  );
+
+  protected onScroll(event: Event): void {
+    const element = event.target as HTMLElement;
+    this.scrollTop.set(element.scrollTop);
+    this.viewportHeight.set(element.clientHeight);
+  }
 }

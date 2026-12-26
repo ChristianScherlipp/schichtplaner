@@ -19,6 +19,9 @@ export interface EmployeeRow {
 export class EmployeeSidebar {
   readonly rows = input.required<EmployeeRow[]>();
   readonly total = input.required<number>();
+  readonly shown = input.required<number>();
+  readonly topSpace = input(0);
+  readonly bottomSpace = input(0);
 
-  protected readonly title = computed(() => `Mitarbeiter (${this.rows().length} von ${this.total()})`);
+  protected readonly title = computed(() => `Mitarbeiter (${this.shown()} von ${this.total()})`);
 }
