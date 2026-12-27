@@ -1,6 +1,14 @@
 import { ConnectedPosition, Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
-import { Directive, ElementRef, OnDestroy, TemplateRef, inject, input, signal } from '@angular/core';
+import {
+  Directive,
+  ElementRef,
+  OnDestroy,
+  TemplateRef,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { TooltipPanel } from './tooltip-panel/tooltip-panel';
 
 const GAP = 8;
@@ -66,7 +74,10 @@ export class Tooltip implements OnDestroy {
 
   private createOverlay(): OverlayRef {
     return this.overlay.create({
-      positionStrategy: this.overlay.position().flexibleConnectedTo(this.host.nativeElement).withPositions(POSITIONS),
+      positionStrategy: this.overlay
+        .position()
+        .flexibleConnectedTo(this.host.nativeElement)
+        .withPositions(POSITIONS),
       scrollStrategy: this.overlay.scrollStrategies.reposition(),
     });
   }

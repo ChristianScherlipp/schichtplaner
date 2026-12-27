@@ -1,43 +1,43 @@
 @use 'abstract/variables' as *;
 
 :host {
-    display: inline-flex;
+  display: inline-flex;
 }
 
 .icon-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border: 0;
-    border-radius: 6px;
-    background-color: transparent;
-    color: $color-text;
-    cursor: pointer;
-    transition: background-color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background-color: transparent;
+  color: $color-text;
+  cursor: pointer;
+  transition: background-color 0.2s;
 
-    &:hover {
-        background-color: $color-surface-buttons;
-    }
+  &:hover {
+    background-color: $color-surface-buttons;
+  }
 
-    &:focus-visible {
-        outline: 2px solid $color-Accent-early-shift;
-        outline-offset: 2px;
-    }
+  &:focus-visible {
+    outline: 2px solid $color-Accent-early-shift;
+    outline-offset: 2px;
+  }
 
-    &:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-    }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
 
-    &__icon {
-        width: 24px;
-        height: 24px;
-        background-color: currentColor;
-        mask-image: var(--icon);
-        mask-repeat: no-repeat;
-        mask-position: center;
-        mask-size: contain;
-    }
+  &__icon {
+    width: 24px;
+    height: 24px;
+    background-color: currentColor;
+    mask-image: var(--icon);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+  }
 }

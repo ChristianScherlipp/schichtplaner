@@ -22,11 +22,10 @@ export class ConflictPanel {
 
   protected readonly count = computed(() => this.conflicts().length);
   protected readonly badgeVariant = computed<BadgeVariant>(() =>
-    this.count() > 0 ? 'conflict' : 'success'
+    this.count() > 0 ? 'conflict' : 'success',
   );
 
   protected select(entry: ConflictEntry): void {
-    this.shiftSelected.emit(entry.shiftId)
+    this.shiftSelected.emit(entry.shiftId);
   }
 }
-

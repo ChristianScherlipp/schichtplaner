@@ -20,7 +20,7 @@ export class TimelineHeader {
 
   protected readonly days = computed(() => {
     const first = new Date(this.start());
-    return Array.from({ length: this.dayCount()}, (_, index) => {
+    return Array.from({ length: this.dayCount() }, (_, index) => {
       const date = new Date(first.getFullYear(), first.getMonth(), first.getDate() + index);
       return { time: date.getTime(), label: `${WEEKDAY.format(date)} ${DAY_MONTH.format(date)}` };
     });

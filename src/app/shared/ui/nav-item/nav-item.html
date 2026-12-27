@@ -1,6 +1,13 @@
-<a class="nav-item" [class.nav-item--child]="child()" [routerLink]="route()" [routerLinkActive]="activeClass()" ariaCurrentWhenActive="page" [attr.aria-expanded]="expanded()">
-    @if (mask(); as icon) {
-        <span class="nav-item__icon" [style.--icon]="icon" aria-hidden="true"></span>
-    }
-    <span class="nav-item__label">{{ label() }}</span>
+<a
+  class="nav-item"
+  [class.nav-item--child]="child()"
+  [routerLink]="route()"
+  [routerLinkActive]="activeClass()"
+  ariaCurrentWhenActive="page"
+  [attr.aria-expanded]="expanded()"
+>
+  @if (mask(); as icon) {
+    <span class="nav-item__icon" [style.--icon]="icon" aria-hidden="true"></span>
+  }
+  <span class="nav-item__label">{{ label() }}</span>
 </a>

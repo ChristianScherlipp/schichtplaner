@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, effect, ElementRef, input, model, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  ElementRef,
+  input,
+  model,
+  viewChild,
+} from '@angular/core';
 import { IconButton } from '../icon-button/icon-button';
 
 @Component({

@@ -1,8 +1,8 @@
-<button 
-    class="button"
-    [class.button--primary]="variant() === 'primary'"
-    [disabled]="disabled()"
-    (click)="clicked.emit()" 
+<button
+  class="button"
+  [class.button--primary]="variant() === 'primary'"
+  [disabled]="disabled()"
+  (click)="clicked.emit()"
 >
-    {{ label() }}
+  {{ label() }}
 </button>

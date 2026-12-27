@@ -5,13 +5,18 @@ const at = (day: number, hour: number, minute: number): number =>
   new Date(2026, 11, day, hour, minute).getTime();
 
 const shift = (id: string, day: number) => ({
-  id, employeeId: 'e1', stationId: 's1', start: at(day, 5, 45), end: at(day, 14, 15),
+  id,
+  employeeId: 'e1',
+  stationId: 's1',
+  start: at(day, 5, 45),
+  end: at(day, 14, 15),
 });
 
 describe('MatrixRow', () => {
   let fixture: ComponentFixture<MatrixRow>;
 
-  const bars = (): NodeListOf<HTMLElement> => fixture.nativeElement.querySelectorAll('.shift-block');
+  const bars = (): NodeListOf<HTMLElement> =>
+    fixture.nativeElement.querySelectorAll('.shift-block');
 
   beforeEach(async () => {
     fixture = TestBed.createComponent(MatrixRow);

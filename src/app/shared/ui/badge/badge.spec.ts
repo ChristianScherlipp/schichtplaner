@@ -6,7 +6,7 @@ describe('Badge', () => {
   let fixture: ComponentFixture<Badge>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({imports: [Badge],}).compileComponents();
+    await TestBed.configureTestingModule({ imports: [Badge] }).compileComponents();
     fixture = TestBed.createComponent(Badge);
     fixture.componentRef.setInput('label', 'Entwurf');
     fixture.detectChanges();

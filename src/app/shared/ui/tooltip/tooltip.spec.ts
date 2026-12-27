@@ -6,7 +6,6 @@ import { Tooltip } from './tooltip';
   imports: [Tooltip],
   template: `<button appTooltip="Hilfetext">Test</button>`,
 })
-
 class TestHost {}
 
 describe('Tooltip', () => {

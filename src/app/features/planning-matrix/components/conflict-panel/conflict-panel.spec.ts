@@ -4,7 +4,13 @@ import { ConflictEntry, ConflictPanel } from './conflict-panel';
 
 const ENTRIES: ConflictEntry[] = [
   { id: 'c1', employeeName: 'Test Eins', ruleLabel: 'Ruhezeit', time: 'Mo, 22:15', shiftId: 's1' },
-  { id: 'c2', employeeName: 'Test Zwei', ruleLabel: 'Überschneidung', time: 'Di, 05:45', shiftId: 's2' },
+  {
+    id: 'c2',
+    employeeName: 'Test Zwei',
+    ruleLabel: 'Überschneidung',
+    time: 'Di, 05:45',
+    shiftId: 's2',
+  },
 ];
 
 describe('ConflictPanel', () => {
@@ -31,7 +37,9 @@ describe('ConflictPanel', () => {
     await render([]);
 
     expect(fixture.nativeElement.querySelector('ul')).toBeNull();
-    expect(fixture.nativeElement.querySelector('[role="status"]').textContent).toContain('Keine Konflikte');
+    expect(fixture.nativeElement.querySelector('[role="status"]').textContent).toContain(
+      'Keine Konflikte',
+    );
   });
 
   it('emits the shift id when an entry is clicked', async () => {

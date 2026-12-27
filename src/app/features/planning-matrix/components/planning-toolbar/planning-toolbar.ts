@@ -32,7 +32,7 @@ export class PlanningToolbar {
     { id: 'month', label: 'Monat' },
   ];
 
-  protected readonly conflictVariant = computed<BadgeVariant>(() => 
+  protected readonly conflictVariant = computed<BadgeVariant>(() =>
     this.conflictCount() > 0 ? 'conflict' : 'success',
   );
 

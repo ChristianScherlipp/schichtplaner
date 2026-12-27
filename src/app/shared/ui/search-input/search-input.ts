@@ -15,7 +15,7 @@ export class SearchInput {
   protected readonly text = signal('');
 
   protected search(): void {
-    this.searched.emit(this.text().trim())
+    this.searched.emit(this.text().trim());
   }
 
   protected clear(): void {

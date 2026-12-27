@@ -32,7 +32,9 @@ describe('MainNav', () => {
     click('/schedule');
     await fixture.whenStable();
     expect(element.querySelector('.main-nav__children')).not.toBeNull();
-    expect(element.querySelector('a[href="/schedule"]')?.getAttribute('aria-expanded')).toBe('true');
+    expect(element.querySelector('a[href="/schedule"]')?.getAttribute('aria-expanded')).toBe(
+      'true',
+    );
   });
 
   it('closes the submenu when another item is clicked', async () => {

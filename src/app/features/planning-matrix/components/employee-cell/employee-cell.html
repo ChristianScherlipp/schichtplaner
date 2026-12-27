@@ -1,6 +1,8 @@
 <div class="employee-cell">
-    <span class="employee-cell__name">{{ name() }}</span>
-    <span class="employee-cell__hours">{{ hoursLabel() }}</span>
-    <span class="employee-cell__qualifications" [title]="qualifications()">{{ qualifications() }}</span>
-    <span class="employee-cell__balance">{{ balance()  | hoursBalance }}</span>
+  <span class="employee-cell__name">{{ name() }}</span>
+  <span class="employee-cell__hours">{{ hoursLabel() }}</span>
+  <span class="employee-cell__qualifications" [title]="qualifications()">{{
+    qualifications()
+  }}</span>
+  <span class="employee-cell__balance">{{ balance() | hoursBalance }}</span>
 </div>

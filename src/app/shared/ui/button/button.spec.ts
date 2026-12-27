@@ -5,7 +5,7 @@ describe('Button', () => {
   let fixture: ComponentFixture<Button>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({imports: [Button],}).compileComponents();
+    await TestBed.configureTestingModule({ imports: [Button] }).compileComponents();
     fixture = TestBed.createComponent(Button);
     fixture.componentRef.setInput('label', 'Speichern');
     fixture.detectChanges();

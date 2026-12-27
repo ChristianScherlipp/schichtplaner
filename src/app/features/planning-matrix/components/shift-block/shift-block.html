@@ -1,5 +1,10 @@
-<div class="shift-block" [class]="'shift-block--' + kind()" [style.left.px]="left()" [style.width.px]="width()">
-    <span class="shift-block__label">
-        {{ kindLabel() }} {{ start() | clockTime }}–{{ end() | clockTime}}
-    </span>
+<div
+  class="shift-block"
+  [class]="'shift-block--' + kind()"
+  [style.left.px]="left()"
+  [style.width.px]="width()"
+>
+  <span class="shift-block__label">
+    {{ kindLabel() }} {{ start() | clockTime }}–{{ end() | clockTime }}
+  </span>
 </div>

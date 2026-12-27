@@ -3,7 +3,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { ICON_FILES, IconName } from '../icon-button/icons';
 
 @Component({
-  imports: [ RouterLink, RouterLinkActive ],
+  imports: [RouterLink, RouterLinkActive],
   selector: 'app-nav-item',
   styleUrl: './nav-item.scss',
   templateUrl: './nav-item.html',
@@ -21,7 +21,7 @@ export class NavItem {
     return name ? `url(assets/icons/${ICON_FILES[name]})` : null;
   });
 
-  protected readonly activeClass = computed(() => 
+  protected readonly activeClass = computed(() =>
     this.child() ? 'nav-item--child-active' : 'nav-item--active',
   );
 }

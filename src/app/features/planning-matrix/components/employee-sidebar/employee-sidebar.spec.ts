@@ -15,13 +15,15 @@ describe('EmployeeSidebar', () => {
     fixture = TestBed.createComponent(EmployeeSidebar);
     fixture.componentRef.setInput('rows', rows);
     fixture.componentRef.setInput('total', 214);
-    fixture.componentRef.setInput('shown', 2)
+    fixture.componentRef.setInput('shown', 2);
     element = fixture.nativeElement;
     await fixture.whenStable();
   });
 
   it('shows visible and total count in the title', () => {
-    expect(element.querySelector('.employee-sidebar__title')?.textContent?.trim()).toBe('Mitarbeiter (2 von 214)');
+    expect(element.querySelector('.employee-sidebar__title')?.textContent?.trim()).toBe(
+      'Mitarbeiter (2 von 214)',
+    );
   });
 
   it('renders one cell per row', () => {

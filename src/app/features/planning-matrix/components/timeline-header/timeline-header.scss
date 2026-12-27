@@ -1,38 +1,38 @@
 @use 'abstract/variables' as *;
 
 :host {
-    display: block;
-    position:sticky;
-    top: 0;
-    z-index: 1;
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1;
 }
 
 .timeline-header {
-    display: inline-flex;
-    height: 3.5rem;
-    background-color: $color-structure;
-    border-bottom: 1px solid $color-lines;
+  display: inline-flex;
+  height: 3.5rem;
+  background-color: $color-structure;
+  border-bottom: 1px solid $color-lines;
 
-    &__day {
-        flex-shrink: 0;
-        padding-block: $space-s;
-        border-left: 1px solid $color-lines;
-    }
+  &__day {
+    flex-shrink: 0;
+    padding-block: $space-s;
+    border-left: 1px solid $color-lines;
+  }
 
-    &__date {
-        display: block;
-        padding-inline: $space-xs;
-        font-weight: 600;
-    }
+  &__date {
+    display: block;
+    padding-inline: $space-xs;
+    font-weight: 600;
+  }
 
-    &__hours {
-        display: flex;
-    }
+  &__hours {
+    display: flex;
+  }
 
-    &__hour {
-        flex: 1;
-        padding-inline: $space-xs;
-        color: $color-text-damped;
-        font-size: 0.75rem;
-    }
+  &__hour {
+    flex: 1;
+    padding-inline: $space-xs;
+    color: $color-text-damped;
+    font-size: 0.75rem;
+  }
 }

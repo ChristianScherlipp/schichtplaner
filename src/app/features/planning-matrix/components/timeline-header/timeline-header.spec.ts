@@ -27,6 +27,13 @@ describe('TimelineHeader', () => {
   });
 
   it('shows the hours in steps of four', () => {
-    expect(texts('.timeline-header__hour').slice(0, 6)).toEqual(['00', '04', '08', '12', '16', '20']);
+    expect(texts('.timeline-header__hour').slice(0, 6)).toEqual([
+      '00',
+      '04',
+      '08',
+      '12',
+      '16',
+      '20',
+    ]);
   });
 });

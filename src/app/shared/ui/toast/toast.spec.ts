@@ -8,7 +8,7 @@ describe('Toast', () => {
 
   beforeEach(async () => {
     vi.useFakeTimers();
-    await TestBed.configureTestingModule({imports: [Toast],}).compileComponents();
+    await TestBed.configureTestingModule({ imports: [Toast] }).compileComponents();
     service = TestBed.inject(ToastService);
     fixture = TestBed.createComponent(Toast);
     fixture.detectChanges();
@@ -16,7 +16,7 @@ describe('Toast', () => {
 
   afterEach(() => {
     vi.useRealTimers();
-  })
+  });
 
   it('renders one toast per message', () => {
     service.show('A');

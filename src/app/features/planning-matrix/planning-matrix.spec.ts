@@ -22,6 +22,4 @@ describe('PlanningMatrix', () => {
     const firstRow: HTMLElement = fixture.nativeElement.querySelector('app-matrix-row');
     expect(firstRow.querySelectorAll('.shift-block').length).toBe(4);
   });
-
-
 });

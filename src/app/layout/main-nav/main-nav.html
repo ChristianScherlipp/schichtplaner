@@ -1,22 +1,22 @@
 <nav class="main-nav" aria-label="Hauptnavigation">
-    <p class="main-nav__title">Schichtplaner</p>
-    <ul class="main-nav__list">
-        @for (item of items; track item.route) {
-            <li>
-                <app-nav-item
-                    [label]="item.label"
-                    [route]="item.route"
-                    [icon]="item.icon"
-                    [expanded]="item.children ? isOpen(item) : undefined"
-                />
-                @if (item.children && isOpen(item)) {
-                    <ul class="main-nav__children">
-                        @for (child of item.children; track child.route) {
-                            <li><app-nav-item [child]="true" [label]="child.label" [route]="child.route" /></li>
-                        }
-                    </ul>
-                }
-            </li>
+  <p class="main-nav__title">Schichtplaner</p>
+  <ul class="main-nav__list">
+    @for (item of items; track item.route) {
+      <li>
+        <app-nav-item
+          [label]="item.label"
+          [route]="item.route"
+          [icon]="item.icon"
+          [expanded]="item.children ? isOpen(item) : undefined"
+        />
+        @if (item.children && isOpen(item)) {
+          <ul class="main-nav__children">
+            @for (child of item.children; track child.route) {
+              <li><app-nav-item [child]="true" [label]="child.label" [route]="child.route" /></li>
+            }
+          </ul>
         }
-    </ul>
+      </li>
+    }
+  </ul>
 </nav>

@@ -1,12 +1,12 @@
 :host {
-    display: block;
-    height: 100%;
+  display: block;
+  height: 100%;
 }
 
 .planning-matrix {
-    display: grid;
-    grid-template-columns: 15rem max-content;
-    align-items: start;
-    height: 100%;
-    overflow:auto;
+  display: grid;
+  grid-template-columns: 15rem max-content;
+  align-items: start;
+  height: 100%;
+  overflow: auto;
 }

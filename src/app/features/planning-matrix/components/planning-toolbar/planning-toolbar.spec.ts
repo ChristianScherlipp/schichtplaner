@@ -17,7 +17,7 @@ describe('PlanningToolbar', () => {
 
   it('shows the range label', () => {
     const label = element.querySelector('.planning-toolbar__range-label');
-    expect(label?.textContent).toContain('KW 51, 14. bis 20. Dezember')
+    expect(label?.textContent).toContain('KW 51, 14. bis 20. Dezember');
   });
 
   it('emits previous and next', () => {
@@ -32,10 +32,11 @@ describe('PlanningToolbar', () => {
   });
 
   it('shoe the conflict count in singular and plural', async () => {
-    const text = (): string => element.querySelector('app-badge')?.textContent?.trim() ?? 'undefined';
+    const text = (): string =>
+      element.querySelector('app-badge')?.textContent?.trim() ?? 'undefined';
     expect(text()).toBe('2 Konflikte');
     fixture.componentRef.setInput('conflictCount', 1);
-    await fixture.whenStable()
+    await fixture.whenStable();
     expect(text()).toBe('1 Konflikt');
   });
 
@@ -43,6 +44,6 @@ describe('PlanningToolbar', () => {
     const created = vi.fn();
     fixture.componentInstance.createRequested.subscribe(created);
     (element.querySelector('app-button button') as HTMLButtonElement).click();
-    expect(created).toHaveBeenCalledTimes(1)
-  }) 
+    expect(created).toHaveBeenCalledTimes(1);
+  });
 });

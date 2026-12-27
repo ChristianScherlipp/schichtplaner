@@ -15,5 +15,5 @@ export class TooltipPanel {
   protected readonly template = computed(() => {
     const content = this.content();
     return typeof content === 'string' ? null : content;
-  })
+  });
 }

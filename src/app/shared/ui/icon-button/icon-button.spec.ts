@@ -5,7 +5,7 @@ describe('IconButton', () => {
   let fixture: ComponentFixture<IconButton>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({imports: [IconButton]}).compileComponents();
+    await TestBed.configureTestingModule({ imports: [IconButton] }).compileComponents();
     fixture = TestBed.createComponent(IconButton);
     fixture.componentRef.setInput('icon', 'bell');
     fixture.componentRef.setInput('ariaLabel', 'Benachrichtigungen');

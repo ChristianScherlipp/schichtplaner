@@ -26,7 +26,9 @@ describe('TopBar', () => {
     fixture.componentRef.setInput('unreadCount', 3);
     await fixture.whenStable();
     expect(element.querySelector('app-badge')?.textContent).toContain('3');
-    expect(element.querySelector('button')?.getAttribute('aria-label')).toBe('Benachrichtigungen, 3 ungelesen');
+    expect(element.querySelector('button')?.getAttribute('aria-label')).toBe(
+      'Benachrichtigungen, 3 ungelesen',
+    );
   });
 
   it('emits notificationClicked on click of the bell', () => {

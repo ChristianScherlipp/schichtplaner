@@ -25,6 +25,8 @@ describe('EmployeeCell', () => {
   });
 
   it('offers the full qualifications as title', () => {
-    expect(element.querySelector('.employee-cell__qualifications')?.getAttribute('title')).toBe('Presse P2');
+    expect(element.querySelector('.employee-cell__qualifications')?.getAttribute('title')).toBe(
+      'Presse P2',
+    );
   });
 });

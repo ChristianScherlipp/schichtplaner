@@ -18,8 +18,8 @@ export class MainNav {
   private readonly router = inject(Router);
 
   protected isOpen(item: NavigationItem): boolean {
-    const current =this.url();
-    return current === item.route ||current.startsWith(`${item.route}/`);
+    const current = this.url();
+    return current === item.route || current.startsWith(`${item.route}/`);
   }
 
   private readonly url = toSignal(

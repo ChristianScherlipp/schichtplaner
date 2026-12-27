@@ -1,11 +1,11 @@
 @use 'abstract/variables' as *;
 
 :host {
-    display: block;
+  display: block;
 }
 
 .matrix-row {
-    position: relative;
-    height: 3.75rem;
-    border-bottom: 1px solid $color-lines;
+  position: relative;
+  height: 3.75rem;
+  border-bottom: 1px solid $color-lines;
 }

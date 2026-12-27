@@ -15,6 +15,8 @@ export class TopBar {
   readonly notificationClicked = output<void>();
 
   protected readonly bellLabel = computed(() =>
-    this.unreadCount() > 0 ? `Benachrichtigungen, ${this.unreadCount()} ungelesen` : 'Benachrichtigungen',
+    this.unreadCount() > 0
+      ? `Benachrichtigungen, ${this.unreadCount()} ungelesen`
+      : 'Benachrichtigungen',
   );
 }
