@@ -1,11 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { EmployeeRow, EmployeeSidebar } from './components/employee-sidebar/employee-sidebar';
 import { Shift } from '../../core/models/shift.model';
-import {
-  createEmployees,
-  createShifts,
-  QUALIFICATIONS,
-} from '../../data-access/mock/mock-data.generator';
+import { QUALIFICATIONS } from '../../data-access/mock/mock-data.generator';
+import { ScheduleStore } from '../../data-access/store/schedule.store';
 import { TimelineHeader } from './components/timeline-header/timeline-header';
 import { MatrixRow } from './components/matrix-row/matrix-row';
 import { workingHours } from '../../core/time-math/duration';
@@ -19,8 +16,6 @@ interface MatrixEntry extends EmployeeRow {
 }
 
 const DAY_COUNT = 7;
-const EMPLOYEE_COUNT = 214;
-const ALL_SHIFTS = createShifts(EMPLOYEE_COUNT, DAY_COUNT);
 const ROW_HEIGHT = 60; // must match 3.75rem in matrix-row and employee-cell
 const BUFFER = 3;
 const DAY_WIDTH = 24 * PIXELS_PER_HOUR;
@@ -32,8 +27,8 @@ function qualificationNames(ids: string[]): string {
     .join(', ');
 }
 
-function toEntry(employee: Employee): MatrixEntry {
-  const shifts = ALL_SHIFTS.filter((shift) => shift.employeeId === employee.id);
+function toEntry(employee: Employee, allShifts: Shift[]): MatrixEntry {
+  const shifts = allShifts.filter((shift) => shift.employeeId === employee.id);
 
   return {
     id: employee.id,
@@ -60,7 +55,10 @@ function dayStart(gridStart: number, offset: number): number {
 })
 export class PlanningMatrix {
   protected readonly gridStart = new Date(2026, 11, 7).getTime();
-  protected readonly entries = createEmployees(EMPLOYEE_COUNT).map(toEntry);
+  protected readonly store = inject(ScheduleStore);
+  protected readonly entries = computed(() =>
+    this.store.employeeEntities().map((employee) => toEntry(employee, this.store.shiftEntities())),
+  );
 
   private readonly rangeService = inject(ViewportRangeService);
   protected readonly scrollTop = signal(0);
@@ -73,7 +71,7 @@ export class PlanningMatrix {
       this.scrollTop(),
       this.viewportHeight(),
       ROW_HEIGHT,
-      this.entries.length,
+      this.entries().length,
       BUFFER,
     ),
   );
@@ -93,7 +91,7 @@ export class PlanningMatrix {
   protected readonly visibleDayCount = computed(() => this.dayRange().end - this.dayRange().start);
   protected readonly headerSpace = computed(() => this.dayRange().start * DAY_WIDTH);
   protected readonly visibleEntries = computed(() =>
-    this.entries.slice(this.range().start, this.range().end).map((entry) => ({
+    this.entries().slice(this.range().start, this.range().end).map((entry) => ({
       ...entry,
       shifts: entry.shifts.filter(
         (shift) => shift.end > this.windowStart() && shift.start < this.windowEnd(),
@@ -102,7 +100,7 @@ export class PlanningMatrix {
   );
   protected readonly topSpace = computed(() => this.range().start * ROW_HEIGHT);
   protected readonly bottomSpace = computed(
-    () => (this.entries.length - this.range().end) * ROW_HEIGHT,
+    () => (this.entries().length - this.range().end) * ROW_HEIGHT,
   );
 
   protected onScroll(event: Event): void {

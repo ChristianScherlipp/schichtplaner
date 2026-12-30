@@ -1,8 +1,8 @@
 <div class="planning-matrix" (scroll)="onScroll($event)">
   <app-employee-sidebar
     [rows]="visibleEntries()"
-    [total]="entries.length"
-    [shown]="entries.length"
+    [total]="entries().length"
+    [shown]="entries().length"
     [topSpace]="topSpace()"
     [bottomSpace]="bottomSpace()"
   />
