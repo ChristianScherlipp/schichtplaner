@@ -18,7 +18,7 @@ export function findRestTimeConflicts(shifts: Shift[]): Conflict[] {
   for (let i = 1; i < sorted.length; i++) {
     const restMs = sorted[i].start - sorted[i - 1].end;
 
-    if (restMs < MIN_REST_HOURS * HOUR_MS) {
+    if (restMs >= 0 && restMs < MIN_REST_HOURS * HOUR_MS) {
       conflicts.push(createRestConflict(sorted[i - 1], sorted[i]));
     }
   }

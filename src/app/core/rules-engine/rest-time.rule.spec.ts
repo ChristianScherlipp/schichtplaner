@@ -30,4 +30,9 @@ describe('findRestTimeConflicts', () => {
     expect(conflicts.length).toBe(1);
     expect(conflicts[0].shiftIds).toEqual(['a', 'b']);
   });
+
+  it('reports back-to-back shifts without any rest', () => {
+    const conflicts = findRestTimeConflicts([shift(7, 6, 14, 'a'), shift(7, 14, 22, 'b')]);
+    expect(conflicts.length).toBe(1);
+  });
 });

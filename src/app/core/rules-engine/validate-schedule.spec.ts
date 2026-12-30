@@ -10,7 +10,7 @@ function shift(id: string, employeeId: string): Shift {
 describe('validateSchedule', () => {
     it('reports two parallel shifts of one employee', () => {
         const conflicts = validateSchedule([shift('a', 'e-1'), shift('b', 'e-1')], [], []);
-        expect(conflicts.map((c) => c.type)).toEqual(['overlap', 'rest-time']);
+        expect(conflicts.map((c) => c.type)).toEqual(['overlap']);
     });
 
     it('ignores parallel shifts of different employees', () => {
