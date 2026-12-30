@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { EmployeeRow, EmployeeSidebar } from './components/employee-sidebar/employee-sidebar';
 import { Shift } from '../../core/models/shift.model';
-import { QUALIFICATIONS } from '../../data-access/mock/mock-data.generator';
+import { Qualification } from '../../core/models/qualification.model';
 import { ScheduleStore } from '../../data-access/store/schedule.store';
 import { TimelineHeader } from './components/timeline-header/timeline-header';
 import { MatrixRow } from './components/matrix-row/matrix-row';
@@ -21,19 +21,19 @@ const BUFFER = 3;
 const DAY_WIDTH = 24 * PIXELS_PER_HOUR;
 const DAY_BUFFER = 1;
 
-function qualificationNames(ids: string[]): string {
-  return QUALIFICATIONS.filter((q) => ids.includes(q.id))
+function qualificationNames(ids: string[], qualifications: Qualification[]): string {
+  return qualifications.filter((q) => ids.includes(q.id))
     .map((q) => q.name)
     .join(', ');
 }
 
-function toEntry(employee: Employee, allShifts: Shift[]): MatrixEntry {
+function toEntry(employee: Employee, allShifts: Shift[], qualifications: Qualification[]): MatrixEntry {
   const shifts = allShifts.filter((shift) => shift.employeeId === employee.id);
 
   return {
     id: employee.id,
     name: employee.name,
-    qualifications: qualificationNames(employee.qualificationIds),
+    qualifications: qualificationNames(employee.qualificationIds, qualifications),
     hours: shifts.reduce((sum, shift) => sum + workingHours(shift), 0),
     balance: hoursBalance(shifts, employee),
     shifts,
@@ -57,7 +57,8 @@ export class PlanningMatrix {
   protected readonly gridStart = new Date(2026, 11, 7).getTime();
   protected readonly store = inject(ScheduleStore);
   protected readonly entries = computed(() =>
-    this.store.employeeEntities().map((employee) => toEntry(employee, this.store.shiftEntities())),
+    this.store.employeeEntities().map((employee) => toEntry(employee, this.store.shiftEntities(), this.store.qualificationEntities()),
+    ),
   );
 
   private readonly rangeService = inject(ViewportRangeService);
