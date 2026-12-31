@@ -28,4 +28,10 @@
   &--night {
     background-color: $color-night-shift;
   }
+
+  &--unqualified {
+    border: 2px solid $color-conflict;
+    background-color: $color-conflict-surface;
+    color: $color-text-conflict;
+  }
 }

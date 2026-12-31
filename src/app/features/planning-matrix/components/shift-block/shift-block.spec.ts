@@ -35,4 +35,13 @@ describe('ShiftBlock', () => {
     expect(bar().style.width).toBe('170px');
     expect(bar().classList).toContain('shift-block--night');
   });
+
+  it('warns about a missing qualification', async () => {
+    fixture.componentRef.setInput('missing', 'CNC F1');
+    await fixture.whenStable();
+
+    expect(bar().classList).toContain('shift-block--unqualified');
+    expect(bar().textContent?.trim()).toBe('Früh CNC F1 fehlt');
+  });
+
 });

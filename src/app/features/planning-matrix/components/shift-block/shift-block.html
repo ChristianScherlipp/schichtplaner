@@ -1,10 +1,15 @@
 <div
   class="shift-block"
   [class]="'shift-block--' + kind()"
+  [class.shift-block--unqualified]="missing()"
   [style.left.px]="left()"
   [style.width.px]="width()"
 >
   <span class="shift-block__label">
-    {{ kindLabel() }} {{ start() | clockTime }}–{{ end() | clockTime }}
+    @if (missing()) {
+      {{ kindLabel() }} {{ missing() }} fehlt
+    } @else {
+      {{ kindLabel() }} {{ start() | clockTime }}–{{ end() | clockTime }}
+    }
   </span>
 </div>
