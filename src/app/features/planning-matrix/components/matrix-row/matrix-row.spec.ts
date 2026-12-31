@@ -38,4 +38,14 @@ describe('MatrixRow', () => {
     const row: HTMLElement = fixture.nativeElement.querySelector('.matrix-row');
     expect(row.style.width).toBe('3360px');
   });
+
+  it('draws a rest gap at its position', async () => {
+    const gap = { id: '1-2', start: at(7, 14, 15), end: at(8, 5, 45) };
+    fixture.componentRef.setInput('gaps', [gap]);
+    await fixture.whenStable();
+
+    const gaps = fixture.nativeElement.querySelectorAll('.rest-gap');
+    expect(gaps.length).toBe(1);
+    expect(gaps[0].style.left).toBe('285px');
+  });
 });
