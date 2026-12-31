@@ -55,7 +55,10 @@ function toTime(day: number, [hour, minute]: number[]): number {
 
 function createShift(index: number, day: number): Shift {
   const week = Math.floor(day / 7);
-  const times = SHIFT_TIMES[(index + week) % SHIFT_TIMES.length];
+  // deliberate rest-time violation, so warnings are visible
+  const isDemoConflict = index === 1 && day === 1;
+  const slot = isDemoConflict ? 0 : (index + week) % SHIFT_TIMES.length;
+  const times = SHIFT_TIMES[slot];
 
   return {
     id: `sh-${index}-${day}`,
