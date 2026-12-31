@@ -10,9 +10,12 @@ import { hoursBalance } from '../../core/rules-engine/hours-balance';
 import { Employee } from '../../core/models/employee.model';
 import { ViewportRangeService } from './services/viewport-range.service';
 import { PIXELS_PER_HOUR } from '../../core/time-math/time.constants';
+import { GapSpan, toRestGaps } from '../../core/rules-engine/rest-gaps';
+import { Conflict } from '../../core/models/conflict.model';
 
 interface MatrixEntry extends EmployeeRow {
   shifts: Shift[];
+  gaps: GapSpan[];
 }
 
 const DAY_COUNT = 7;
@@ -27,7 +30,7 @@ function qualificationNames(ids: string[], qualifications: Qualification[]): str
     .join(', ');
 }
 
-function toEntry(employee: Employee, allShifts: Shift[], qualifications: Qualification[]): MatrixEntry {
+function toEntry(employee: Employee, allShifts: Shift[], qualifications: Qualification[], conflicts: Conflict[]): MatrixEntry {
   const shifts = allShifts.filter((shift) => shift.employeeId === employee.id);
 
   return {
@@ -37,6 +40,7 @@ function toEntry(employee: Employee, allShifts: Shift[], qualifications: Qualifi
     hours: shifts.reduce((sum, shift) => sum + workingHours(shift), 0),
     balance: hoursBalance(shifts, employee),
     shifts,
+    gaps: toRestGaps(conflicts, shifts),
   };
 }
 
@@ -57,7 +61,7 @@ export class PlanningMatrix {
   protected readonly gridStart = new Date(2026, 11, 7).getTime();
   protected readonly store = inject(ScheduleStore);
   protected readonly entries = computed(() =>
-    this.store.employeeEntities().map((employee) => toEntry(employee, this.store.shiftEntities(), this.store.qualificationEntities()),
+    this.store.employeeEntities().map((employee) => toEntry(employee, this.store.shiftEntities(), this.store.qualificationEntities(), this.store.conflicts()),
     ),
   );
 

@@ -14,7 +14,7 @@
     />
     <div [style.height.px]="topSpace()"></div>
     @for (entry of visibleEntries(); track entry.id) {
-      <app-matrix-row [shifts]="entry.shifts" [gridStart]="gridStart" />
+      <app-matrix-row [shifts]="entry.shifts" [gaps]="entry.gaps" [gridStart]="gridStart" />
     }
     <div [style.height.px]="bottomSpace()"></div>
   </div>

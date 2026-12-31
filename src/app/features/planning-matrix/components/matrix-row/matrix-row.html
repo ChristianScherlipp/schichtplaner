@@ -2,4 +2,7 @@
   @for (shift of shifts(); track shift.id) {
     <app-shift-block [start]="shift.start" [end]="shift.end" [gridStart]="gridStart()" />
   }
+  @for (gap of gaps(); track gap.id) {
+    <app-rest-gap [start]="gap.start" [end]="gap.end" [gridStart]="gridStart()" />
+  }
 </div>
