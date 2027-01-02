@@ -59,11 +59,12 @@ function createShift(index: number, day: number): Shift {
   const isDemoConflict = index === 1 && day === 1;
   const slot = isDemoConflict ? 0 : (index + week) % SHIFT_TIMES.length;
   const times = SHIFT_TIMES[slot];
+  const isDemoUnqualified = index === 0 && day === 2;
 
   return {
     id: `sh-${index}-${day}`,
     employeeId: `e-${index}`,
-    stationId: STATIONS[index % STATIONS.length].id,
+    stationId: STATIONS[isDemoUnqualified ? 1 : index % STATIONS.length].id,
     start: toTime(day, times.start),
     end: toTime(day, times.end),
   };
