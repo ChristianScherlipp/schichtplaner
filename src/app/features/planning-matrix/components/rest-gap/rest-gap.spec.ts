@@ -12,6 +12,6 @@ describe('RestGap', () => {
     const gap = fixture.nativeElement.querySelector('.rest-gap');
     expect(gap.style.left).toBe('445px');
     expect(gap.style.width).toBe('150px');
-    expect(gap.textContent.trim()).toBe('7,5 h')
+    expect(gap.textContent.trim()).toBe('7,5 h');
   });
 });

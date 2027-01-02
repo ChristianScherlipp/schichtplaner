@@ -12,6 +12,7 @@ import { ViewportRangeService } from './services/viewport-range.service';
 import { PIXELS_PER_HOUR } from '../../core/time-math/time.constants';
 import { GapSpan, toRestGaps } from '../../core/rules-engine/rest-gaps';
 import { Conflict } from '../../core/models/conflict.model';
+import { toMissingQualifications } from '../../core/rules-engine/missing-qualifications';
 
 interface MatrixEntry extends EmployeeRow {
   shifts: Shift[];
@@ -25,12 +26,18 @@ const DAY_WIDTH = 24 * PIXELS_PER_HOUR;
 const DAY_BUFFER = 1;
 
 function qualificationNames(ids: string[], qualifications: Qualification[]): string {
-  return qualifications.filter((q) => ids.includes(q.id))
+  return qualifications
+    .filter((q) => ids.includes(q.id))
     .map((q) => q.name)
     .join(', ');
 }
 
-function toEntry(employee: Employee, allShifts: Shift[], qualifications: Qualification[], conflicts: Conflict[]): MatrixEntry {
+function toEntry(
+  employee: Employee,
+  allShifts: Shift[],
+  qualifications: Qualification[],
+  conflicts: Conflict[],
+): MatrixEntry {
   const shifts = allShifts.filter((shift) => shift.employeeId === employee.id);
 
   return {
@@ -61,7 +68,24 @@ export class PlanningMatrix {
   protected readonly gridStart = new Date(2026, 11, 7).getTime();
   protected readonly store = inject(ScheduleStore);
   protected readonly entries = computed(() =>
-    this.store.employeeEntities().map((employee) => toEntry(employee, this.store.shiftEntities(), this.store.qualificationEntities(), this.store.conflicts()),
+    this.store
+      .employeeEntities()
+      .map((employee) =>
+        toEntry(
+          employee,
+          this.store.shiftEntities(),
+          this.store.qualificationEntities(),
+          this.store.conflicts(),
+        ),
+      ),
+  );
+
+  protected readonly missing = computed(() =>
+    toMissingQualifications(
+      this.store.conflicts(),
+      this.store.shiftEntities(),
+      this.store.stationEntities(),
+      this.store.qualificationEntities(),
     ),
   );
 
@@ -96,12 +120,14 @@ export class PlanningMatrix {
   protected readonly visibleDayCount = computed(() => this.dayRange().end - this.dayRange().start);
   protected readonly headerSpace = computed(() => this.dayRange().start * DAY_WIDTH);
   protected readonly visibleEntries = computed(() =>
-    this.entries().slice(this.range().start, this.range().end).map((entry) => ({
-      ...entry,
-      shifts: entry.shifts.filter(
-        (shift) => shift.end > this.windowStart() && shift.start < this.windowEnd(),
-      ),
-    })),
+    this.entries()
+      .slice(this.range().start, this.range().end)
+      .map((entry) => ({
+        ...entry,
+        shifts: entry.shifts.filter(
+          (shift) => shift.end > this.windowStart() && shift.start < this.windowEnd(),
+        ),
+      })),
   );
   protected readonly topSpace = computed(() => this.range().start * ROW_HEIGHT);
   protected readonly bottomSpace = computed(

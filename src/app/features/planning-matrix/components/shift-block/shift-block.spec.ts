@@ -43,5 +43,4 @@ describe('ShiftBlock', () => {
     expect(bar().classList).toContain('shift-block--unqualified');
     expect(bar().textContent?.trim()).toBe('Früh CNC F1 fehlt');
   });
-
 });

@@ -5,9 +5,14 @@ const stations = [{ id: 'st', name: 'Fräse', requiredQualificationId: 'q', dema
 const qualifications = [{ id: 'q', name: 'CNC F1' }];
 
 describe('toMissingQualifications', () => {
-    it('names the qualification the station requires', () => {
-        const conflict = { type: 'qualification' as const, shiftIds: ['a'], employeeId: 'e', message: '' };
-        const names = toMissingQualifications([conflict], shifts, stations, qualifications);
-        expect(names.get('a')).toBe('CNC F1');
-    });
+  it('names the qualification the station requires', () => {
+    const conflict = {
+      type: 'qualification' as const,
+      shiftIds: ['a'],
+      employeeId: 'e',
+      message: '',
+    };
+    const names = toMissingQualifications([conflict], shifts, stations, qualifications);
+    expect(names.get('a')).toBe('CNC F1');
+  });
 });
