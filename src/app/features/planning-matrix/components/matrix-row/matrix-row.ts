@@ -17,6 +17,7 @@ export class MatrixRow {
   readonly gridStart = input.required<number>();
   readonly dayCount = input(7);
   readonly gaps = input<GapSpan[]>([]);
+  readonly missing =  input(new Map<string, string>()); // shiftId to name
 
   protected readonly width = computed(() => this.dayCount() * 24 * PIXELS_PER_HOUR);
 }

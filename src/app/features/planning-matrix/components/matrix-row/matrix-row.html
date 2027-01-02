@@ -1,6 +1,11 @@
 <div class="matrix-row" [style.width.px]="width()">
   @for (shift of shifts(); track shift.id) {
-    <app-shift-block [start]="shift.start" [end]="shift.end" [gridStart]="gridStart()" />
+    <app-shift-block 
+      [start]="shift.start" 
+      [end]="shift.end" 
+      [gridStart]="gridStart()"
+      [missing]="missing().get(shift.id) ?? ''"
+    />
   }
   @for (gap of gaps(); track gap.id) {
     <app-rest-gap [start]="gap.start" [end]="gap.end" [gridStart]="gridStart()" />
